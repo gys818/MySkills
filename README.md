@@ -1,13 +1,41 @@
 # MySkills
-个人常用的skill
 
-## Skills
+个人常用的 Agent Skills。每个 Skill 都是独立目录，带有 `SKILL.md` 和需要的模板、脚本或工具配置。
 
-- [`handoff`](skills/handoff/SKILL.md)：把当前任务整理成交接文档，供新的 Agent 接手。来自 [Matt Pocock](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/handoff/SKILL.md)，原文未改动，保留 [MIT 许可证](skills/handoff/LICENSE)。
+## 需求澄清与设计
 
-## 在其他工具中安装或同步
+| Skill | 什么时候用 / 做什么 |
+| --- | --- |
+| [`grill-with-docs`](skills/grill-with-docs/SKILL.md) | 实现前把目标、边界和验收条件问清楚，并记录稳定术语和关键设计决策。依赖 `grilling` 和 `domain-modeling`。 |
+| [`grilling`](skills/grilling/SKILL.md) | 分轮提出有依赖关系的设计问题，并给出推荐答案；适合检验一个还没想透的方案。 |
+| [`domain-modeling`](skills/domain-modeling/SKILL.md) | 用边界案例厘清术语、核对代码，必要时更新术语表 `GLOSSARY.md` 和架构决策记录（ADR）。 |
 
-- **Codex**：对内置的 `skill-installer` 说：从 `gys818/MySkills` 的 `skills/handoff` 安装 `handoff`。
-- **其他兼容 Agent Skills 的工具**：克隆此仓库，把整个 `skills/handoff` 目录放进该工具的 Skill 目录。更新时在仓库副本运行 `git pull`，然后按工具的方式更新已安装的副本。
+## 调试与回归
 
-此仓库用于分发 Skill 定义，不会自动更新各设备已安装的副本。不要提交生成的交接文档或实验日志。
+| Skill | 什么时候用 / 做什么 |
+| --- | --- |
+| [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | 遇到难复现的 bug、间歇性故障或性能退化，先构造能稳定发现问题的检查，再缩小范围、验证假设、修复并补回归测试。 |
+
+## 规格与任务拆分
+
+| Skill | 什么时候用 / 做什么 |
+| --- | --- |
+| [`setup-matt-pocock-skills`](skills/setup-matt-pocock-skills/SKILL.md) | 首次在某个项目用这套工程 Skills 时，设置任务追踪位置和术语/决策文档布局。按项目执行一次，不需要在本 Skill 仓库执行。 |
+| [`to-spec`](skills/to-spec/SKILL.md) | 需求已经谈清楚时，把对话整理成可验收的规格，按项目配置发布到任务追踪器。 |
+| [`to-tickets`](skills/to-tickets/SKILL.md) | 把规格拆成可独立验证的端到端任务，标清阻塞关系，经确认后再发布。 |
+
+## 跨会话交接
+
+| Skill | 什么时候用 / 做什么 |
+| --- | --- |
+| [`handoff`](skills/handoff/SKILL.md) | 换会话、换 Agent 或换机器时，把当前目标、进度、关键决定、下一步和相关文件整理成一份交接文档；不打包代码、依赖或运行环境。默认写到临时目录，跨机器需要主动传文件。 |
+
+## 安装与更新
+
+- **Codex**：对内置的 `skill-installer` 说：「从 `gys818/MySkills` 安装 `skills/grill-with-docs`、`skills/grilling` 和 `skills/domain-modeling`。」其他 Skill 同理，按需选装。已存在的同名副本先比较再更新，不要覆盖自定义版本。新开会话后可尝试输入 `$grill-with-docs` 或 `$handoff`。
+- **其他支持 Agent Skills 的工具**：克隆仓库，把所需的整个 `skills/<名称>/` 放进对应工具的 Skill 目录，不要只复制 `SKILL.md`。
+- **同步**：这个仓库是分发源，不会自动更新各设备已经安装的副本。对仓库副本执行 `git pull`，再更新已安装的副本。不要提交生成的交接文档、实验日志或密钥。
+
+## 来源与许可
+
+以上 8 个 Skill 原样收录自 [Matt Pocock 的 skills 仓库](https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf)，固定到提交 `dc4eb4d`；每个目录均附带上游 MIT 许可证。
