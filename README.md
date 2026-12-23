@@ -9,6 +9,7 @@
 | [`grill-with-docs`](skills/grill-with-docs/SKILL.md) | 实现前把目标、边界和验收条件问清楚，并记录稳定术语和关键设计决策。依赖 `grilling` 和 `domain-modeling`。 |
 | [`grilling`](skills/grilling/SKILL.md) | 分轮提出有依赖关系的设计问题，并给出推荐答案；适合检验一个还没想透的方案。 |
 | [`domain-modeling`](skills/domain-modeling/SKILL.md) | 用边界案例厘清术语、核对代码，必要时更新术语表 `GLOSSARY.md` 和架构决策记录（ADR）。 |
+| [`in-your-own-words`](skills/in-your-own-words/SKILL.md) | 执行前让 Agent 用自己的话重述你的目标和待解决的问题，快速确认理解是否一致。适合日常任务，不替代深入的需求澄清。 |
 
 ## 调试与回归
 
@@ -38,4 +39,6 @@
 
 ## 来源与许可
 
-以上 8 个 Skill 原样收录自 [Matt Pocock 的 skills 仓库](https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf)，固定到提交 `dc4eb4d`；每个目录均附带上游 MIT 许可证。
+其中 8 个 Skill 原样收录自 [Matt Pocock 的 skills 仓库](https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf)，固定到提交 `dc4eb4d`；每个目录均附带上游 MIT 许可证。
+
+- `in-your-own-words` 来自 [Lauren Tan（@poteto）的 pstack](https://github.com/cursor/plugins/tree/48669ee2546d78385e7ef9373fa389050f03b910/pstack/skills/in-your-own-words)，固定到提交 `48669ee`；保留原始 SKILL.md 和 MIT 许可证，另附 Codex 手动调用配置。
