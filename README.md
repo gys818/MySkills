@@ -37,9 +37,18 @@
 | --- | --- |
 | [`handoff`](skills/handoff/SKILL.md) | 换会话、换 Agent 或换机器时，把当前目标、进度、关键决定、下一步和相关文件整理成一份交接文档；不打包代码、依赖或运行环境。默认写到临时目录，跨机器需要主动传文件。 |
 
+## 课程学习与复习
+
+| Skill | 什么时候用 / 做什么 |
+| --- | --- |
+| [`course-learning`](skills/course-learning/SKILL.md) | 基于 PPT、PDF 和讲义进行理工科课程学习、章节复习、期末复习、专项练习及模拟考试。按课件详细讲解、标注页码和公式编号、覆盖原课件例题、检查推导与错误，安排概念、推导、计算和综合测试，并根据答题反馈复习。 |
+
+使用示例：上传课件后输入 `$course-learning 辅助我学习这章课程`、`$course-learning 从课件第54页开始讲解` 或 `$course-learning 生成期末模拟试卷`。也可以直接描述学习需求，由 Agent 按任务选择学习模式。选择题默认不选中答案。
+
 ## 安装与更新
 
 - **Codex**：对内置的 `skill-installer` 说：「从 `gys818/MySkills` 安装 `skills/grill-with-docs`、`skills/grilling` 和 `skills/domain-modeling`。」其他 Skill 同理，按需选装。已存在的同名副本先比较再更新，不要覆盖自定义版本。新开会话后可尝试输入 `$grill-with-docs` 或 `$handoff`。
+- 安装课程学习 Skill：对 Codex 说「从 `gys818/MySkills` 安装 `skills/course-learning`」，安装后按上述示例调用。
 - **其他支持 Agent Skills 的工具**：克隆仓库，把所需的整个 `skills/<名称>/` 放进对应工具的 Skill 目录，不要只复制 `SKILL.md`。
 - **同步**：这个仓库是分发源，不会自动更新各设备已经安装的副本。对仓库副本执行 `git pull`，再更新已安装的副本。不要提交生成的交接文档、实验日志或密钥。
 
@@ -48,3 +57,5 @@
 其中 8 个 Skill 原样收录自 [Matt Pocock 的 skills 仓库](https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf)，固定到提交 `dc4eb4d`；每个目录均附带上游 MIT 许可证。
 
 - `in-your-own-words` 来自 [Lauren Tan（@poteto）的 pstack](https://github.com/cursor/plugins/tree/48669ee2546d78385e7ef9373fa389050f03b910/pstack/skills/in-your-own-words)，固定到提交 `48669ee`；保留原始 SKILL.md 和 MIT 许可证，另附 Codex 手动调用配置。
+
+- `course-learning` 根据个人课程辅导与复习规范整理，属于本仓库自定义 Skill。
