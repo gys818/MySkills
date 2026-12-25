@@ -25,6 +25,12 @@
 | [`to-spec`](skills/to-spec/SKILL.md) | 需求已经谈清楚时，把对话整理成可验收的规格，按项目配置发布到任务追踪器。 |
 | [`to-tickets`](skills/to-tickets/SKILL.md) | 把规格拆成可独立验证的端到端任务，标清阻塞关系，经确认后再发布。 |
 
+## 任务分配与长程监督
+
+| Skill | 什么时候用 / 做什么 |
+| --- | --- |
+| [`opencode-assist`](skills/opencode-assist/SKILL.md) | 将子任务交给 OpenCode 并验收结果，或为长程任务配置网络和 Watchdog，处理异常唤醒与断点恢复。 |
+
 ## 跨会话交接
 
 | Skill | 什么时候用 / 做什么 |
